@@ -29,7 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -69,8 +68,6 @@ import com.weeklyquest.app.ui.theme.BgDeep
 import com.weeklyquest.app.ui.theme.CyanAccent
 import com.weeklyquest.app.ui.theme.GlassBorder
 import com.weeklyquest.app.ui.theme.GlassFill
-import com.weeklyquest.app.ui.theme.GoldPrimary
-import com.weeklyquest.app.ui.theme.GoldTint
 import com.weeklyquest.app.ui.theme.KickerViolet
 import com.weeklyquest.app.ui.theme.TextMuted
 import com.weeklyquest.app.ui.theme.TextPrimary
@@ -212,7 +209,7 @@ private fun CompactHomeLayout(
         verticalArrangement = Arrangement.spacedBy(28.dp),
         contentPadding = PaddingValues(top = 24.dp, bottom = 32.dp)
     ) {
-        item { HomeHeader(week = state.week, streakWeeks = state.streakWeeks) }
+        item { HomeHeader(week = state.week) }
         item { HeroCard(week = state.week) }
         item { ActionButtons(onNew = onNew, onReset = onReset) }
         item {
@@ -258,7 +255,7 @@ private fun WideHomeLayout(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(28.dp)
         ) {
-            HomeHeader(week = state.week, streakWeeks = state.streakWeeks)
+            HomeHeader(week = state.week)
             HeroCard(week = state.week)
             ActionButtons(onNew = onNew, onReset = onReset)
             MotivationFooter()
@@ -353,7 +350,7 @@ private fun AuroraBackground() {
 // ── 页头 ─────────────────────────────────────────────
 
 @Composable
-private fun HomeHeader(week: WeeklyProgress?, streakWeeks: Int) {
+private fun HomeHeader(week: WeeklyProgress?) {
     val daysRemaining = week?.let {
         val today = LocalDate.now()
         val endDate = LocalDate.parse(it.endDate)
@@ -381,30 +378,6 @@ private fun HomeHeader(week: WeeklyProgress?, streakWeeks: Int) {
                     text = formatDateRange(it.startDate, it.endDate),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary
-                )
-            }
-        }
-
-        if (streakWeeks > 0) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(GoldTint)
-                    .border(1.dp, GoldPrimary.copy(alpha = 0.35f), RoundedCornerShape(24.dp))
-                    .padding(horizontal = 16.dp, vertical = 10.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Whatshot,
-                    contentDescription = null,
-                    tint = GoldPrimary,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = "连续 $streakWeeks 周满级",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = GoldPrimary
                 )
             }
         }
