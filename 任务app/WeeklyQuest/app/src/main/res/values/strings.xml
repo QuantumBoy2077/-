@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">每周任务</string>
+
+    <!-- 页头 -->
+    <string name="home_kicker">WEEKLY QUEST · 每周试炼</string>
+    <string name="home_streak_badge">连续 %1$d 周满级</string>
+
+    <!-- 经验区 -->
+    <string name="xp_label">本周经验 · WEEK XP</string>
+    <string name="xp_cap_suffix">/ %1$d XP</string>
+    <string name="xp_hint">经验满格本周即可休息 · 溢出经验自动结转到下周</string>
+
+    <!-- 按钮 -->
+    <string name="action_reset_xp">重置经验</string>
+    <string name="action_new_task">新建任务</string>
+
+    <!-- 任务列表 -->
+    <string name="task_list_title">本周任务</string>
+    <string name="task_list_count">已完成 %1$d / %2$d</string>
+    <string name="task_empty_hint">本周还没有任务\n点击下方「新建任务」开始第一周</string>
+</resources>

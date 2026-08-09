@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与设计稿对齐的核心色（Compose 侧在 ui/theme/Color.kt 还有一份，二者保持一致） -->
+    <color name="bg_deep">#030014</color>
+    <color name="bg_panel">#0A0618</color>
+    <color name="violet_primary">#9381FF</color>
+    <color name="cyan_accent">#2EA7FF</color>
+    <color name="gold_primary">#FFC94D</color>
+    <color name="ic_launcher_background">#030014</color>
+</resources>

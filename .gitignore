@@ -1,0 +1,43 @@
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── AI Agent ──
+.workbuddy/
+
+# ── Android / Gradle ──
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# ── Kotlin ──
+.kotlin/
+
+# ── Sensitive / Local ──
+local.properties
+keystore.properties
+*.keystore
+!debug.keystore
+!keystore.properties.template
+
+# ── Release ──
+release/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ── Misc ──
+*.log
